@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://huggingface.co/batmanLab/Mammo-FM">
+    <img src="docs/mammo-fm-icon.png" alt="Mammo-FM logo: a mammogram with a pink breast cancer awareness ribbon" width="220">
+  </a>
+</p>
+
 # Mammo-FM: Breast-specific foundational model for Integrated Mammographic Diagnosis, Prognosis, and Reporting
 
 [![PyPI v0.4.1](https://img.shields.io/badge/PyPI-v0.4.1-blue.svg)](https://pypi.org/project/mammofm/0.4.1/)
