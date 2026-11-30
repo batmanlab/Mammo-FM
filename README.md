@@ -7,7 +7,7 @@
 # Mammo-FM: Breast-specific foundational model for Integrated Mammographic Diagnosis, Prognosis, and Reporting
 
 [![PyPI v0.4.1](https://img.shields.io/badge/PyPI-v0.4.1-blue.svg)](https://pypi.org/project/mammofm/0.4.1/)
-[![PyPI downloads: pending indexing](https://img.shields.io/badge/downloads-pending%20indexing-lightgrey.svg)](https://pypistats.org/faqs)
+[![PyPI downloads](https://static.pepy.tech/badge/mammofm)](https://pepy.tech/projects/mammofm)
 [![Paper](https://img.shields.io/badge/Paper-9cf)](https://arxiv.org/pdf/2512.00198)
 [![Hugging Face](https://img.shields.io/badge/Checkpoints-Hugging%20Face-yellow)](https://huggingface.co/batmanLab/Mammo-FM)
 [🇻🇳 ![VinDr PNG](https://img.shields.io/badge/VinDr%20Mammogram%20png%20images-lightblue)](https://www.kaggle.com/datasets/shantanughosh/vindr-mammogram-dataset-dicom-to-png)
