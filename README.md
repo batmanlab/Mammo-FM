@@ -235,10 +235,6 @@ Download the corresponding evaluation CSVs from the [`OOD_CSV`](https://huggingf
   </tbody>
 </table>
 
-**Notes for 🇻🇳 VinDr:**
-- `vindr_detection_v1_folds.csv` also contains a legacy `fold` column. Use `split` as the authoritative column.
-- `vindr_detection_v1_folds_abnormal.csv` has no `fold` column. Do not use the legacy `split_new` column.
-
 If you download these preprocessed PNG datasets, skip the conversion commands below.
 
 ## Pre-processing images
