@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Evaluate report pairs with a local Mammo-GREEN clinical judge.
 
-The six clinical error categories and scoring rule follow the later
-``analysis/mammo_green_gpt.py`` research script. The judge here is a local
-Transformers causal model; malformed generations are marked invalid and are
-excluded from the aggregate rather than silently receiving a score of zero.
+The judge compares clinical findings and counts six types of significant errors.
+Malformed judgments are marked invalid and excluded from the aggregate score.
 """
 
 import argparse
@@ -168,7 +166,10 @@ def main() -> None:
     parser.add_argument("--output-csv", type=Path, required=True)
     parser.add_argument("--reference-col", default="ground_truth_report")
     parser.add_argument("--hypothesis-col", default="generated_report")
-    parser.add_argument("--model", required=True, help="Local path or model identifier")
+    parser.add_argument(
+        "--model", default=GenerationConfig.DEFAULT_MODEL,
+        help="Local checkpoint directory or Hugging Face model ID (default: %(default)s)",
+    )
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--max-new-tokens", type=int, default=768)
     parser.add_argument("--device-map", default="auto")

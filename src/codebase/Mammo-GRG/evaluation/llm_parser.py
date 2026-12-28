@@ -147,7 +147,10 @@ def main() -> None:
     parser.add_argument("--input-csv", type=Path, required=True)
     parser.add_argument("--output-csv", type=Path, required=True)
     parser.add_argument("--report-col", default="generated_report")
-    parser.add_argument("--model", required=True, help="Local path or model identifier")
+    parser.add_argument(
+        "--model", default=GenerationConfig.DEFAULT_MODEL,
+        help="Local checkpoint directory or Hugging Face model ID (default: %(default)s)",
+    )
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--max-new-tokens", type=int, default=384)
     parser.add_argument("--device-map", default="auto")

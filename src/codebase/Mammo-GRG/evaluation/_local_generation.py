@@ -7,9 +7,11 @@ from typing import Any, Dict, Iterable, List, Sequence
 class GenerationConfig:
     """Configuration for a locally loaded Transformers causal language model."""
 
+    DEFAULT_MODEL = "Qwen/Qwen3-32B"
+
     def __init__(
         self,
-        model,
+        model=DEFAULT_MODEL,
         batch_size=1,
         max_new_tokens=512,
         temperature=0.0,
@@ -88,10 +90,14 @@ class LocalGenerator:
             {"role": "user", "content": user_prompt},
         ]
         if getattr(self.tokenizer, "chat_template", None):
+            template_options = {}
+            if self.model.config.model_type == "qwen3":
+                template_options["enable_thinking"] = False
             return self.tokenizer.apply_chat_template(
                 messages,
                 tokenize=False,
                 add_generation_prompt=True,
+                **template_options,
             )
         return f"System:\n{system_prompt}\n\nUser:\n{user_prompt}\n\nAssistant:\n"
 

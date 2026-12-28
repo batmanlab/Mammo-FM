@@ -1,0 +1,48 @@
+{
+  "density": {
+    "A": [
+      "the breasts are almost entirely fatty",
+      "the breast tissue is almost completely fatty",
+      "the breast is composed almost entirely of fat",
+      "very little fibroglandular tissue is present",
+      "the breasts show minimal dense tissue"
+    ],
+    "B": [
+      "there are scattered areas of fibroglandular density",
+      "the breast tissue is mostly fatty with some scattered density",
+      "scattered fibroglandular elements are present",
+      "some dense tissue scattered throughout the breasts",
+      "scattered regions of density seen in the breasts"
+    ],
+    "C": [
+      "the breast tissue is heterogeneously dense",
+      "the breasts are composed of heterogeneously dense tissue",
+      "there are extensive areas of dense fibroglandular tissue",
+      "the density of the breasts is heterogeneous",
+      "dense tissue is distributed unevenly throughout the breasts"
+    ],
+    "D": [
+      "the breasts are extremely dense",
+      "the breast tissue is almost entirely dense",
+      "there is minimal fat in the breasts",
+      "dense tissue occupies nearly all of the breast",
+      "the breasts show extreme fibroglandular density"
+    ]
+  },
+  "malignant_vs_benign": {
+    "negative": [
+      "benign breast lesion"
+    ],
+    "positive": [
+      "malignant breast lesion"
+    ]
+  },
+  "microcalcification": {
+    "negative": [
+      "no microcalcifications"
+    ],
+    "positive": [
+      "microcalcifications"
+    ]
+  }
+}

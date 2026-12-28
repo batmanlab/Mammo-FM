@@ -17,9 +17,109 @@
 [🇹🇷 ![LUMINA PNG](https://img.shields.io/badge/LUMINA%20Mammography%20PNG-lightblue)](https://www.kaggle.com/datasets/shantanughosh/lumina-mammography-png)
 ![Visitor Badge](https://visitor-badge.laobi.icu/badge?page_id=batmanlab.FM&right_color=%23FFA500)
 
+## ✨ New Additions
+
+<table width="100%" border="1" frame="box" rules="all" cellpadding="10" cellspacing="0">
+  <tbody>
+    <tr>
+      <th width="29%" align="left">1. 🗂️ New detection datasets</th>
+      <td>
+        🇵🇹 <a href="https://www.kaggle.com/datasets/shantanughosh/inbreast-mammo-fm-embeddings"><strong>INbreast</strong></a> and 🇺🇸 <a href="https://www.kaggle.com/datasets/shantanughosh/cbis-ddsm-mammo-fm-embeddings"><strong>CBIS-DDSM</strong></a> join VinDr-Mammo for mass detection.
+        Both datasets also support pixel-level mass segmentation.<br>
+        <a href="#inbreast-and-cbis-ddsm">Datasets and embeddings</a> · <a href="#localization-results">Results and checkpoints</a>
+      </td>
+    </tr>
+    <tr>
+      <th align="left">2. 🎯 New tasks</th>
+      <td>
+        🧩 <a href="#mass-segmentation"><strong>Mass segmentation</strong></a> · U-Net produces a pixel-level mask.<br>
+        📦 <a href="#mass-detection"><strong>Mass detection</strong></a> · Faster R-CNN with FPN returns boxes and confidence scores.<br>
+        Both models use the Mammo-FM encoder and adapt the <a href="https://github.com/fuxianghuang1/VersaMammo">VersaMammo</a> architectures.<br>
+        <a href="#localization-results">Segmentation and detection results</a>
+      </td>
+    </tr>
+    <tr>
+      <th align="left">3. 📝 Stronger LLMs for report generation</th>
+      <td>
+        We are releasing <strong>2 new RRG models</strong>, <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG/Qwen3.5-9B"><strong>Qwen3.5-9B</strong></a> and <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG/Qwen3.8-27B"><strong>Qwen3.8-27B</strong></a>, for four-view mammography report generation alongside the <strong>LLaMA 3.1 8B</strong> model described in the <a href="https://arxiv.org/abs/2512.00198">Mammo-FM paper</a>.<br>
+        <a href="#rrg-checkpoints">Checkpoints</a> · <a href="src/codebase/Mammo-GRG/qwen/README.md">Run or train Qwen</a> · <a href="src/codebase/Mammo-GRG/README.md">Llama 3.1 8B workflow</a>
+      </td>
+    </tr>
+    <tr>
+      <th align="left">4. 📊 New evaluation datasets</th>
+      <td>
+        🇹🇷&nbsp;<a href="https://www.kaggle.com/datasets/shantanughosh/breastmammo-mammography-png"><img src="https://img.shields.io/badge/BreastMammo-894%20PNGs-BE185D?style=for-the-badge&amp;logo=kaggle&amp;logoColor=white" alt="BreastMammo on Kaggle · 894 PNGs"></a>
+        🇹🇷&nbsp;<a href="https://www.kaggle.com/datasets/shantanughosh/densemammo-mammography-png"><img src="https://img.shields.io/badge/DenseMammo-2%2C480%20PNGs-0E7490?style=for-the-badge&amp;logo=kaggle&amp;logoColor=white" alt="DenseMammo on Kaggle · 2,480 PNGs"></a><br>
+        <strong>BreastMammo</strong> includes 447 diagnostic cases with two views of one breast.
+        <strong>DenseMammo</strong> includes 620 screening cases with four views of both breasts.<br>
+        Both support evaluation of mass, microcalcification and breast density. BreastMammo also supports malignant versus benign classification.<br>
+        <a href="#breastmammo-and-densemammo-downloads">Download data</a> · <a href="#breastmammo-and-densemammo-evaluation">Run evaluation</a> · <a href="#paired-view-results">Compare results</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## OOD Detection Tasks
+
+<p align="center">
+  <strong>🌍 9 datasets</strong> &nbsp; · &nbsp; <img src="docs/mammo-fm-icon.png" alt="Mammography" width="28" height="28" align="middle"> Classification on 7 datasets &nbsp; · &nbsp; 🎯 Detection on 3 &nbsp; · &nbsp; 🧩 Segmentation on 2
+</p>
+
+<table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th scope="col" align="left" width="25%">Dataset</th>
+      <th scope="col" align="left">Tasks and labels</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row" align="left">🇺🇸 RSNA</th>
+      <td><strong>Classification:</strong> Cancer, invasive vs. non-invasive cancer, breast density (A–D)</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">🇻🇳 VinDr-Mammo</th>
+      <td>
+        <strong>Classification:</strong> Abnormality (BI-RADS 4–5 vs. 1–2), breast density (A–D), mass, suspicious calcification, architectural distortion, asymmetry, focal asymmetry, global asymmetry, suspicious lymph node, nipple retraction, skin retraction, skin thickening<br>
+        <strong>Detection:</strong> Mass, suspicious calcification
+      </td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">🇨🇳 CMMD</th>
+      <td><strong>Classification:</strong> Cancer, mass, calcification</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">🇨🇦 NL-Breast</th>
+      <td><strong>Classification:</strong> Cancer</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">🇹🇷 LUMINA</th>
+      <td><strong>Classification:</strong> Cancer, breast density (A–D)</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">🇹🇷 BreastMammo</th>
+      <td><strong>Classification:</strong> Benign vs. malignant, mass, microcalcification, breast density (A–D)</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">🇹🇷 DenseMammo</th>
+      <td><strong>Classification:</strong> Mass, microcalcification, breast density (A–D)</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">🇵🇹 INbreast</th>
+      <td><strong>Detection:</strong> Mass<br><strong>Segmentation:</strong> Mass</td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">🇺🇸 CBIS-DDSM</th>
+      <td><strong>Detection:</strong> Mass<br><strong>Segmentation:</strong> Mass</td>
+    </tr>
+  </tbody>
+</table>
+
 #### ⚠️ WARNING: Before running the commands in this README, replace `/restricted/projectnb/batmanlab/shawn24/PhD` with the path to your own project/data root. This is a lab-specific example path and will not exist on other systems.
 
-#### ⚠️ WARNING: There is a plethora of pre-processing settings available for RSNA and VinDr Mammo datasets. We recommend using the pre-processing discussed in the following sections. We are not responsible for any discrepancies in the results due to different pre-processing settings. If you use the png dataset uploaded in kaggle or HF by us, it is fully pre-processed. Else you can use the pre-processing scripts provided in the following sections.
+#### ⚠️ Image preparation
+
+Use the [preprocessed downloads](#data-download) or follow the [conversion instructions](#pre-processing-images) for RSNA and VinDr. For BreastMammo and DenseMammo, keep the original 16-bit PNGs. The paired-view loader resizes them at runtime.
 
 #### ⚠️ WARNING: If you find the `punkt_tab` error, run the following command in the python environment:
 
@@ -39,19 +139,32 @@ included in this repository.
 ## Table of Contents
 
 1. [Environment Setup](#environment-setup)
+   1. [Setup for paired views and localization](#setup-for-paired-views-and-localization)
 2. [Python package](#python-package)
    1. [Custom zero-shot prompts](#custom-zero-shot-prompts)
 3. [CLI](#cli)
 4. [Data Download](#data-download)
+   1. [🇵🇹 INbreast and 🇺🇸 CBIS-DDSM](#inbreast-and-cbis-ddsm)
+   2. [BreastMammo and DenseMammo downloads](#breastmammo-and-densemammo-downloads)
 5. [Pre-processing Images](#pre-processing-images)
 6. [Pretraining Mammo-FM](#pretraining-mammo-fm)
 7. [Mammo-FM (image-text alignment) Contrastive Checkpoints](#mammo-fm-image-text-alignment-contrastive-checkpoints)
 8. [Evaluation (Diagnosis)](#evaluation-diagnosis)
-   1. [Zero-shot evaluation of Mammo-FM](#zero-shot-evaluation-of-mammo-fm)
-   2. [Linear probe/Full finetune scripts](#linear-probefull-finetune-scripts)
+   1. [OOD Detection Tasks](#ood-detection-tasks)
+   2. [Zero-shot evaluation of Mammo-FM](#zero-shot-evaluation-of-mammo-fm)
+   3. [Linear probe/Full finetune scripts](#linear-probefull-finetune-scripts)
       1. [Released downstream classification checkpoints](#released-downstream-classification-checkpoints)
+   4. [BreastMammo and DenseMammo evaluation](#breastmammo-and-densemammo-evaluation)
+      1. [Paired-view results](#paired-view-results)
+   5. [Mass localization](#mass-localization)
+      1. [Mass segmentation](#mass-segmentation)
+      2. [Mass detection](#mass-detection)
+      3. [Evaluate annotated images](#evaluate-annotated-images)
+      4. [Localization results](#localization-results)
 9. [Risk Prediction (Prognosis)](#risk-prediction-prognosis)
 10. [Radiology Report Generation (Mammo-GRG)](#radiology-report-generation-mammo-grg)
+    1. [RRG checkpoints](#rrg-checkpoints)
+    2. [Qwen report generation](#qwen-report-generation)
 11. [Citation](#citation)
 12. [License and Copyright](#license-and-copyright)
 13. [Contact](#contact)
@@ -74,6 +187,20 @@ Mammo-FM is implemented with following specification:
 * Python version: 3.9+
 * PyTorch version: 2.2.2
 * CUDA version: 11.8
+
+### Setup for paired views and localization
+
+The new research scripts require Python 3.10+ and PyTorch 2.6+. From the repository root, create a separate environment for these scripts.
+
+```bash
+python3.11 -m venv ../mammo-fm-eval
+source ../mammo-fm-eval/bin/activate
+python -m pip install -e . \
+  -r src/codebase/paired_mammo/requirements.txt \
+  -r src/codebase/localization/requirements.txt
+```
+
+The scripts use CUDA when available and accept `--device cpu`. They download the selected [Hugging Face checkpoints](https://huggingface.co/batmanLab/Mammo-FM) and verify their [SHA-256 hashes](src/codebase/downstream_weights.json). For offline use, preserve the Hub folder structure and pass `--model-dir /path/to/models --local-files-only`.
 
 ## Python package
 
@@ -183,22 +310,24 @@ output files and setup. All outputs are for research use only.
 
 ## Data Download
 
-Download the preprocessed PNG images (image size: **1520x912 pixels**) for the OOD evaluation datasets, suitable for direct use with the Mammo-FM image encoder, from:
+Download the PNG images for OOD evaluation below. The first five datasets are preprocessed at **1520 × 912 pixels**. For BreastMammo and DenseMammo, keep the original 16-bit PNGs. The evaluation loader resizes them at runtime.
 
 - [🇻🇳 VinDr](https://www.kaggle.com/datasets/shantanughosh/vindr-mammogram-dataset-dicom-to-png)
 - [🇺🇸 RSNA](https://huggingface.co/datasets/shawn24/RSNA-Breast-Cancer-detection-from-mammograms-PNG)
 - [🇨🇳 CMMD](https://www.kaggle.com/datasets/shantanughosh/cmmd-mammography-png)
 - [🇨🇦 NL-Breast Screen](https://www.kaggle.com/datasets/shantanughosh/nl-breast-screen-png)
 - [🇹🇷 LUMINA](https://www.kaggle.com/datasets/shantanughosh/lumina-mammography-png)
+- [🇹🇷 BreastMammo](https://www.kaggle.com/datasets/shantanughosh/breastmammo-mammography-png)
+- [🇹🇷 DenseMammo](https://www.kaggle.com/datasets/shantanughosh/densemammo-mammography-png)
 
-Download the corresponding evaluation CSVs from the [`OOD_CSV`](https://huggingface.co/batmanLab/Mammo-FM/tree/main/OOD_CSV) directory. Use the split column shown below.
+The Kaggle downloads for 🇹🇷 BreastMammo and 🇹🇷 DenseMammo include the annotation workbooks. If you already have the PNGs, use the individual Excel links below. The other datasets use CSVs from [`OOD_CSV`](https://huggingface.co/batmanLab/Mammo-FM/tree/main/OOD_CSV).
 
-<table border="1" cellpadding="8" cellspacing="0">
+<table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
   <thead>
     <tr>
       <th align="left">Dataset / task</th>
-      <th align="left">Evaluation CSV</th>
-      <th align="center">Split column</th>
+      <th align="left">Evaluation labels</th>
+      <th align="center">Split</th>
     </tr>
   </thead>
   <tbody>
@@ -232,14 +361,97 @@ Download the corresponding evaluation CSVs from the [`OOD_CSV`](https://huggingf
       <td><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/OOD_CSV/VinDr/vindr_detection_v1_folds_abnormal.csv"><code>vindr_detection_v1_folds_abnormal.csv</code></a></td>
       <td align="center"><code>split</code></td>
     </tr>
+    <tr>
+      <td>🇹🇷 BreastMammo classification</td>
+      <td><a href="https://api.kaggle.com/v1/datasets/download/shantanughosh/breastmammo-mammography-png/BreastMammo%2FBenign_Cases.xlsx"><code>Benign_Cases.xlsx</code></a><br><a href="https://api.kaggle.com/v1/datasets/download/shantanughosh/breastmammo-mammography-png/BreastMammo%2FMalign_Cases.xlsx"><code>Malign_Cases.xlsx</code></a></td>
+      <td align="center">5 patient-disjoint folds</td>
+    </tr>
+    <tr>
+      <td>🇹🇷 DenseMammo classification</td>
+      <td><a href="https://api.kaggle.com/v1/datasets/download/shantanughosh/densemammo-mammography-png/DenseMammo%2FBenign_Cases.xlsx"><code>Benign_Cases.xlsx</code></a><br><a href="https://api.kaggle.com/v1/datasets/download/shantanughosh/densemammo-mammography-png/DenseMammo%2FMalign_Cases.xlsx"><code>Malign_Cases.xlsx</code></a></td>
+      <td align="center">5 patient-disjoint folds</td>
+    </tr>
   </tbody>
 </table>
 
-**Notes for 🇻🇳 VinDr:**
-- `vindr_detection_v1_folds.csv` also contains a legacy `fold` column. Use `split` as the authoritative column.
-- `vindr_detection_v1_folds_abnormal.csv` has no `fold` column. Do not use the legacy `split_new` column.
-
 If you download these preprocessed PNG datasets, skip the conversion commands below.
+
+### 🇵🇹 INbreast and 🇺🇸 CBIS-DDSM
+
+Choose a pooled embedding for image-level analysis. Use the [localization models](#mass-localization) with preprocessed mammograms to obtain masks and boxes. Pooling removes the spatial grid these models need.
+
+<table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr><th align="left">Dataset</th><th align="left">Source</th><th align="left">Mammo-FM embeddings</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🇵🇹 INbreast</td>
+      <td><a href="https://www.kaggle.com/datasets/ramanathansp20/inbreast-dataset">Release 1.0 mirror</a> · <a href="https://doi.org/10.1016/j.acra.2011.09.014">Moreira et al.</a></td>
+      <td><a href="https://www.kaggle.com/datasets/shantanughosh/inbreast-mammo-fm-embeddings">410 vectors on Kaggle</a></td>
+    </tr>
+    <tr>
+      <td>🇺🇸 CBIS-DDSM</td>
+      <td><a href="https://www.cancerimagingarchive.net/collection/cbis-ddsm/">Images and annotations at TCIA</a> · <a href="https://doi.org/10.7937/K9/TCIA.2016.7O02S9CY">Sawyer-Lee et al.</a></td>
+      <td><a href="https://www.kaggle.com/datasets/shantanughosh/cbis-ddsm-mammo-fm-embeddings">2,926 vectors on Kaggle</a></td>
+    </tr>
+  </tbody>
+</table>
+
+Download the two files from the same Kaggle dataset. Each row in **embeddings.npy** contains 2,048 float32 values from the [Mammo-FM encoder](https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-FM_BatmanlabTrained_CLIP.tar) after global average pooling, before CLIP projection or L2 normalization. This matches the **after_pooling** output of [mf.features](#python-package).
+
+Use **index.csv** to find a vector by its public source key. For 🇵🇹 INbreast, pass the numeric image number before the first underscore in the DICOM filename. For 🇺🇸 CBIS-DDSM, pass the series UID, the third component of the TCIA **image file path** field.
+
+```python
+import csv
+import hashlib
+import numpy as np
+
+embeddings = np.load("embeddings.npy", allow_pickle=False)
+with open("index.csv", newline="") as f:
+    rows = {r["image_key"]: int(r["row"]) for r in csv.DictReader(f)}
+
+def embedding_for(source_id):
+    key = hashlib.sha256(str(source_id).strip().encode("ascii")).hexdigest()
+    return embeddings[rows[key]]
+```
+
+The 🇺🇸 CBIS-DDSM download covers 1,484 mass images and 1,511 calcification images. The two sets share 69 identical images, so the index maps 2,995 source entries to 2,926 vectors. The [localization results](#localization-results) use the mass subset only.
+
+To run localization, [convert full mammograms](#unified-dicom-to-png-preprocessing) to 8-bit grayscale PNGs at 1,520 pixels high by 912 pixels wide. Apply the same crop and resize to any [evaluation masks or boxes](#evaluate-annotated-images).
+
+### BreastMammo and DenseMammo downloads
+
+Each Kaggle download contains the original 16-bit PNGs and both Excel workbooks. Use the individual links only if you need the annotations separately.
+
+<table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th align="left">Dataset</th>
+      <th align="left">Kaggle download</th>
+      <th align="left">Annotation workbooks</th>
+      <th align="left">Five-fold checkpoints</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>🇹🇷 BreastMammo</td>
+      <td><a href="https://www.kaggle.com/datasets/shantanughosh/breastmammo-mammography-png">894 PNGs + annotations</a></td>
+      <td><a href="https://api.kaggle.com/v1/datasets/download/shantanughosh/breastmammo-mammography-png/BreastMammo%2FBenign_Cases.xlsx"><code>Benign_Cases.xlsx</code></a><br><a href="https://api.kaggle.com/v1/datasets/download/shantanughosh/breastmammo-mammography-png/BreastMammo%2FMalign_Cases.xlsx"><code>Malign_Cases.xlsx</code></a></td>
+      <td><a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/BreastMammo">Linear probes</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/fullfinetune_mammo_FM_image_encoder/BreastMammo">Full fine-tuning</a></td>
+    </tr>
+    <tr>
+      <td>🇹🇷 DenseMammo</td>
+      <td><a href="https://www.kaggle.com/datasets/shantanughosh/densemammo-mammography-png">2,480 PNGs + annotations</a></td>
+      <td><a href="https://api.kaggle.com/v1/datasets/download/shantanughosh/densemammo-mammography-png/DenseMammo%2FBenign_Cases.xlsx"><code>Benign_Cases.xlsx</code></a><br><a href="https://api.kaggle.com/v1/datasets/download/shantanughosh/densemammo-mammography-png/DenseMammo%2FMalign_Cases.xlsx"><code>Malign_Cases.xlsx</code></a></td>
+      <td><a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/DenseMammo">Linear probes</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/fullfinetune_mammo_FM_image_encoder/DenseMammo">Full fine-tuning</a></td>
+    </tr>
+  </tbody>
+</table>
+
+Extract both archives under the same data directory. Keep each dataset’s `Benign_Cases.xlsx` and `Malign_Cases.xlsx` beside its `Benign/` and `Malign/` folders. The [evaluation script](#breastmammo-and-densemammo-evaluation) builds five patient-disjoint folds from the workbooks and resizes each view to **1520 high × 912 wide**.
+
+The [original authors](https://github.com/NUBagciLab/BreastMammo) released [BreastMammo](https://osf.io/n4yr2/) and [DenseMammo](https://osf.io/4azcr/) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 ## Pre-processing images
 
@@ -376,6 +588,8 @@ Following are the pre-training checkpoints of Mammo-FM:
 
 ### Zero-shot evaluation of Mammo-FM
 
+For BreastMammo and DenseMammo, use [paired-view evaluation](#breastmammo-and-densemammo-evaluation) with `zs`.
+
 The B5 zero-shot workflow evaluates the Mammo-FM checkpoint on CMMD, NL-Breast, 🇹🇷 LUMINA, RSNA, and the VinDr
 finding and abnormality tasks. It uses the same prompt ensembles as the official evaluation and writes per-image scores
 and JSON metrics outside the source repository.
@@ -412,21 +626,23 @@ weights or evaluation outputs are stored inside the Mammo-FM repository.
 
 ### Linear probe/Full finetune scripts
 
+For BreastMammo and DenseMammo, use the [paired-view launcher](#breastmammo-and-densemammo-evaluation) with `lp` or `ft`.
+
 Dataset-specific bash entrypoints are available in [`src/scripts`](src/scripts). Set the shared environment variables
 described below, then run the linked launcher for the required experiment. Completed checkpoints, SCC logs, prediction
 tables, and release metadata are available in the [released downstream classification checkpoints](#released-downstream-classification-checkpoints).
 
 #### Released downstream classification checkpoints
 
-The completed data-fraction-1.0 classification runs are released on Hugging Face under
-[linear probing](https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder)
-and [full fine-tuning](https://huggingface.co/batmanLab/Mammo-FM/tree/main/fullfinetune_mammo_FM_image_encoder).
-All runs use seed 10 and fold 0; each checkpoint was selected by validation AUROC. RSNA/VinDr density,
-RSNA invasive subtype, and the CMMD checkpoints linked below come from completed **15-epoch** runs under
-`portrait_15epochs`; the other linked classifiers come from nine-epoch runs. Linear probing freezes the
-Mammo-FM image encoder, whereas full fine-tuning updates the encoder and classification head.
+[Linear probing](https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder) freezes the Mammo-FM image encoder.
+[Full fine-tuning](https://huggingface.co/batmanLab/Mammo-FM/tree/main/fullfinetune_mammo_FM_image_encoder) updates the encoder and classification head.
 
-<table border="1" cellpadding="8" cellspacing="0">
+For RSNA, VinDr, CMMD, NL-Breast and 🇹🇷 LUMINA, we used the full training split, seed 10 and fold 0, and selected checkpoints by validation AUROC.
+The RSNA and VinDr density, RSNA invasive subtype and CMMD models trained for 15 epochs. The remaining models for these five datasets trained for nine epochs.
+
+**BreastMammo and DenseMammo** use five patient-disjoint test folds. Each fold has one linear probe per task and one fine-tuned model covering all listed tasks. The [paired-view launcher](#breastmammo-and-densemammo-evaluation) downloads the weights for all five folds automatically.
+
+<table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
   <thead>
     <tr>
       <th align="left">Dataset</th>
@@ -508,9 +724,22 @@ Mammo-FM image encoder, whereas full fine-tuning updates the encoder and classif
       <td><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/linear_probe_mammo_FM_image_encoder/lumina/cancer_classification/checkpoint/mammo_fm_lumina_cancer_linear_probe_seed10_fold0_best_validation_auroc.pth">Checkpoint</a></td>
       <td><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/lumina/cancer_classification/checkpoint/mammo_fm_lumina_cancer_full_finetune_seed10_fold0_best_validation_auroc.pth">Checkpoint</a></td>
     </tr>
+    <tr>
+      <td>🇹🇷 BreastMammo</td>
+      <td>Benign vs. malignant<br>Mass<br>Microcalcification<br>Density A/B/C/D</td>
+      <td>Folds <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/BreastMammo/fold_0">0</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/BreastMammo/fold_1">1</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/BreastMammo/fold_2">2</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/BreastMammo/fold_3">3</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/BreastMammo/fold_4">4</a></td>
+      <td>Folds <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/BreastMammo/fold_0/best.pt">0</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/BreastMammo/fold_1/best.pt">1</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/BreastMammo/fold_2/best.pt">2</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/BreastMammo/fold_3/best.pt">3</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/BreastMammo/fold_4/best.pt">4</a></td>
+    </tr>
+    <tr>
+      <td>🇹🇷 DenseMammo</td>
+      <td>Mass<br>Microcalcification<br>Density A/B/C/D</td>
+      <td>Folds <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/DenseMammo/fold_0">0</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/DenseMammo/fold_1">1</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/DenseMammo/fold_2">2</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/DenseMammo/fold_3">3</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/linear_probe_mammo_FM_image_encoder/DenseMammo/fold_4">4</a></td>
+      <td>Folds <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/DenseMammo/fold_0/best.pt">0</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/DenseMammo/fold_1/best.pt">1</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/DenseMammo/fold_2/best.pt">2</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/DenseMammo/fold_3/best.pt">3</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/fullfinetune_mammo_FM_image_encoder/DenseMammo/fold_4/best.pt">4</a></td>
+    </tr>
   </tbody>
 </table>
 
+For 🇵🇹 INbreast, 🇺🇸 CBIS-DDSM and 🇻🇳 VinDr-Mammo, see the [mass detection and segmentation checkpoints](#localization-results).
 
 Download both released classifier collections to the external asset directory with:
 
@@ -612,9 +841,27 @@ These newly trained endpoints are not automatically added to the published Pytho
     </tr>
     <tr>
       <td>🇻🇳 VinDr</td>
-      <td>Detection: mass, suspicious calcification</td>
+      <td>RetinaNet detection: mass, suspicious calcification</td>
       <td><a href="src/scripts/vindr_detection_run.sh"><code>vindr_detection_run.sh</code></a></td>
       <td><code>bash src/scripts/vindr_detection_run.sh</code></td>
+    </tr>
+    <tr>
+      <td>🇹🇷 BreastMammo<br>🇹🇷 DenseMammo</td>
+      <td>Paired-view classification</td>
+      <td><a href="src/scripts/run_paired.py"><code>run_paired.py</code></a></td>
+      <td><a href="#breastmammo-and-densemammo-evaluation">Prepare folds and run ZS, LP or FT</a></td>
+    </tr>
+    <tr>
+      <td>🇵🇹 INbreast<br>🇺🇸 CBIS-DDSM</td>
+      <td>U-Net mass segmentation</td>
+      <td><a href="src/codebase/localization/run.py"><code>localization/run.py</code></a></td>
+      <td><a href="#mass-segmentation">Predict a mask</a></td>
+    </tr>
+    <tr>
+      <td>🇵🇹 INbreast<br>🇺🇸 CBIS-DDSM<br>🇻🇳 VinDr-Mammo</td>
+      <td>Faster R-CNN/FPN mass detection</td>
+      <td><a href="src/codebase/localization/run.py"><code>localization/run.py</code></a></td>
+      <td><a href="#mass-detection">Predict bounding boxes</a></td>
     </tr>
   </tbody>
 </table>
@@ -791,6 +1038,8 @@ python "${MAMMO_FM_REPO_ROOT}/src/codebase/train_classifier.py" \
 
 #### VinDr detection (Mass)
 
+This example uses RetinaNet. For the VersaMammo-inspired Faster R-CNN/FPN checkpoints, see [mass detection](#mass-detection).
+
 ```bash
 DATASET_NAME="ViNDr"
 DATA_DIR="/restricted/projectnb/batmanlab/shared/Data/RSNA_Breast_Imaging/Dataset"
@@ -826,6 +1075,276 @@ python "${MAMMO_FM_REPO_ROOT}/src/codebase/train_detector.py" \
   --score-threshold 0.2
 ```
 
+### BreastMammo and DenseMammo evaluation
+
+The [paired-view launcher](src/scripts/run_paired.py) uses the original Mammo-FM image encoder and averages CC and MLO features for each breast. BreastMammo provides the annotated breast. DenseMammo uses both breasts for density and only the annotated side for mass and microcalcification.
+
+Complete the [environment setup](#setup-for-paired-views-and-localization) and [dataset downloads](#breastmammo-and-densemammo-downloads). Set `DATA` to the directory containing `BreastMammo/` and `DenseMammo/`. Run the following from the repository root to evaluate the released models without training.
+
+```bash
+DATA="/path/to/datasets"
+OUT="../mammo-fm-results"
+
+for name in BreastMammo DenseMammo; do
+  dataset=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')
+  images="$DATA/$name"
+  manifest="$OUT/$name/folds.json"
+  if [ ! -f "$manifest" ]; then
+    python src/scripts/run_paired.py prepare --dataset "$dataset" \
+      --images "$images" --labels "$images" --manifest "$manifest" || break
+  fi
+  for mode in zs lp ft; do
+    python src/scripts/run_paired.py "$mode" --dataset "$dataset" \
+      --images "$images" --manifest "$manifest" --output "$OUT/$name/$mode" || break 2
+  done
+done
+```
+
+Use just `zs`, `lp` or `ft` in the inner loop to run one method. Each method writes `metrics.json` and per-fold predictions under its output directory. The released probes and fine-tuned models require the original patient assignments and labels. If you move the workbooks, point `--labels` to their directory.
+
+#### Paired-view results
+
+We pool zero-shot (ZS) and linear probing (LP) predictions across five patient-disjoint test folds. Each case contributes once per task with an available label.
+
+Binary classification uses AUROC and average precision (AUPRC). BreastMammo has one missing microcalcification label. DenseMammo has finding labels for 89 of its 620 cases.
+
+<table width="100%" border="1" frame="box" rules="all" cellpadding="10" cellspacing="0">
+  <thead>
+    <tr>
+      <th scope="col" align="center">Dataset</th>
+      <th scope="col" align="center">Task</th>
+      <th scope="col" align="center">Cases</th>
+      <th scope="col" align="center">ZS AUROC</th>
+      <th scope="col" align="center">ZS AUPRC</th>
+      <th scope="col" align="center">LP AUROC</th>
+      <th scope="col" align="center">LP AUPRC</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">🇹🇷 BreastMammo</td>
+      <td align="left">Mass</td>
+      <td align="right">447</td>
+      <td align="right">0.8259</td>
+      <td align="right">0.8349</td>
+      <td align="right">0.8180</td>
+      <td align="right">0.8295</td>
+    </tr>
+    <tr>
+      <td align="left">🇹🇷 BreastMammo</td>
+      <td align="left">Microcalcification</td>
+      <td align="right">446</td>
+      <td align="right">0.7508</td>
+      <td align="right">0.5177</td>
+      <td align="right">0.8422</td>
+      <td align="right">0.6762</td>
+    </tr>
+    <tr>
+      <td align="left">🇹🇷 BreastMammo</td>
+      <td align="left">Malignant vs benign</td>
+      <td align="right">447</td>
+      <td align="right">0.3824</td>
+      <td align="right">0.2954</td>
+      <td align="right">0.9326</td>
+      <td align="right">0.9231</td>
+    </tr>
+    <tr>
+      <td align="left">🇹🇷 DenseMammo</td>
+      <td align="left">Mass</td>
+      <td align="right">89</td>
+      <td align="right">0.7745</td>
+      <td align="right">0.8249</td>
+      <td align="right">0.6780</td>
+      <td align="right">0.7128</td>
+    </tr>
+    <tr>
+      <td align="left">🇹🇷 DenseMammo</td>
+      <td align="left">Microcalcification</td>
+      <td align="right">89</td>
+      <td align="right">0.6456</td>
+      <td align="right">0.6440</td>
+      <td align="right">0.5364</td>
+      <td align="right">0.5005</td>
+    </tr>
+  </tbody>
+</table>
+
+##### Breast density accuracy (classes A–D)
+
+<table border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th scope="col" align="left" width="160">Dataset</th>
+      <th scope="col" align="center" width="80">Cases</th>
+      <th scope="col" align="center" width="140">Zero-shot</th>
+      <th scope="col" align="center" width="140">Linear probe</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">🇹🇷 BreastMammo</td>
+      <td align="center">447</td>
+      <td align="center">62.86%</td>
+      <td align="center">80.54%</td>
+    </tr>
+    <tr>
+      <td align="left">🇹🇷 DenseMammo</td>
+      <td align="center">620</td>
+      <td align="center">51.77%</td>
+      <td align="center">86.45%</td>
+    </tr>
+  </tbody>
+</table>
+
+### Mass localization
+
+Motivated by [VersaMammo](https://github.com/fuxianghuang1/VersaMammo), we paired the Mammo-FM EfficientNet-B5 encoder with a U-Net decoder for segmentation and Faster R-CNN with FPN for detection. The [localization runner](src/codebase/localization/run.py) loads the complete model for the requested dataset and task.
+
+Follow the [environment setup](#setup-for-paired-views-and-localization). For single-image prediction, use an **8-bit grayscale PNG, 1520 pixels high × 912 wide**. The [unified converter](#unified-dicom-to-png-preprocessing) accepts DICOM inputs. Choose a new output directory for each run.
+
+#### Mass segmentation
+
+Select 🇵🇹 `INbreast` or 🇺🇸 `CBIS-DDSM`. The [U-Net checkpoint](https://huggingface.co/batmanLab/Mammo-FM/tree/main/localization/segmentation) produces `mask.png`, a binary mask aligned with the input.
+
+```bash
+python src/codebase/localization/run.py --mode predict \
+  --task segmentation --dataset INbreast \
+  --image /path/to/mammogram.png --output-dir ../mammo-fm-results/inbreast-mask
+```
+
+#### Mass detection
+
+Select 🇵🇹 `INbreast`, 🇺🇸 `CBIS-DDSM` or 🇻🇳 `VinDr`. The [Faster R-CNN/FPN checkpoint](https://huggingface.co/batmanLab/Mammo-FM/tree/main/localization/detection) writes `detections.json` with pixel coordinates in `boxes_xyxy` and a confidence score for each box in `scores`.
+
+```bash
+python src/codebase/localization/run.py --mode predict \
+  --task detection --dataset VinDr \
+  --image /path/to/mammogram.png --output-dir ../mammo-fm-results/vindr-boxes
+```
+
+For **YOLO-style coordinates**, convert each output box `[x1, y1, x2, y2]` to normalized center, width and height using the input image dimensions.
+
+```python
+from pathlib import Path
+import json
+
+detections = json.loads(Path("../mammo-fm-results/vindr-boxes/detections.json").read_text())
+W, H = 912, 1520
+for (x1, y1, x2, y2), score in zip(detections["boxes_xyxy"], detections["scores"]):
+    cx, cy = (x1 + x2) / (2 * W), (y1 + y2) / (2 * H)
+    print(0, cx, cy, (x2 - x1) / W, (y2 - y1) / H, score)  # class 0 = mass
+```
+
+#### Evaluate annotated images
+
+Create a JSONL manifest with one object per image. Use paths relative to the manifest and apply the same crop, orientation and resize to each image and its annotations. For segmentation, supply one binary mask per mass. The loader can derive tight detection boxes from these masks.
+
+```json
+{"dataset":"INbreast","split":"test","image_id":"example","image_path":"images/example.png","mask_paths":["masks/example.png"]}
+```
+
+For box-only detection, replace `mask_paths` with `"bboxes": [[120, 320, 230, 480]]`. Use zero-based pixel coordinates with exclusive right and bottom edges. Set `split` to `train`, `val` or `test`. The following commands check the manifest and score its test images. Use `--task detection` for boxes.
+
+```bash
+MANIFEST="/path/to/inbreast.jsonl"
+python src/codebase/localization/run.py --mode preflight \
+  --task segmentation --dataset INbreast --manifest "$MANIFEST"
+python src/codebase/localization/run.py --mode evaluate \
+  --task segmentation --dataset INbreast --manifest "$MANIFEST" \
+  --eval-split test --workers 0 --output-dir ../mammo-fm-results/inbreast-test
+```
+
+Read `evaluation.complete.json` for the mean score and `per_image.json` for individual scores.
+
+#### Localization results
+
+**Bold** marks the highest score in each column and <ins>underlining</ins> marks the second highest.
+
+<table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th scope="col" rowspan="2" align="left">Model</th>
+      <th scope="colgroup" colspan="2" align="center">Segmentation · Dice</th>
+      <th scope="colgroup" colspan="3" align="center">Detection · IoU</th>
+    </tr>
+    <tr>
+      <th scope="col" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/localization/segmentation/INbreast/mass.pt">🇵🇹 INbreast</a></th>
+      <th scope="col" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/localization/segmentation/CBIS-DDSM/mass.pt">🇺🇸 CBIS-DDSM</a></th>
+      <th scope="col" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/localization/detection/INbreast/mass.pt">🇵🇹 INbreast</a></th>
+      <th scope="col" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/localization/detection/CBIS-DDSM/mass.pt">🇺🇸 CBIS-DDSM</a></th>
+      <th scope="col" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/localization/detection/VinDr/mass.pt">🇻🇳 VinDr-Mammo</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">MedSAM (ViT-B)</td>
+      <td align="right">64.73%</td>
+      <td align="right">47.98%</td>
+      <td align="right">51.13%</td>
+      <td align="right">37.92%</td>
+      <td align="right">45.00%</td>
+    </tr>
+    <tr>
+      <td align="left">LVM-Med (ViT-B)</td>
+      <td align="right">67.43%</td>
+      <td align="right">48.34%</td>
+      <td align="right">60.85%</td>
+      <td align="right">41.98%</td>
+      <td align="right">46.18%</td>
+    </tr>
+    <tr>
+      <td align="left">LVM-Med (R50)</td>
+      <td align="right">71.35%</td>
+      <td align="right">42.77%</td>
+      <td align="right">51.03%</td>
+      <td align="right">42.68%</td>
+      <td align="right">38.88%</td>
+    </tr>
+    <tr>
+      <td align="left">Mammo-CLIP (Enb2)</td>
+      <td align="right">72.19%</td>
+      <td align="right">45.78%</td>
+      <td align="right">62.32%</td>
+      <td align="right">38.06%</td>
+      <td align="right">41.67%</td>
+    </tr>
+    <tr>
+      <td align="left">Mammo-CLIP (Enb5)</td>
+      <td align="right">68.46%</td>
+      <td align="right">49.71%</td>
+      <td align="right">60.32%</td>
+      <td align="right">44.03%</td>
+      <td align="right">45.57%</td>
+    </tr>
+    <tr>
+      <td align="left">MAMA (ViT-B)</td>
+      <td align="right">65.16%</td>
+      <td align="right">47.91%</td>
+      <td align="right">56.22%</td>
+      <td align="right">48.18%</td>
+      <td align="right">46.23%</td>
+    </tr>
+    <tr>
+      <td align="left">VersaMammo</td>
+      <td align="right"><ins>74.53%</ins></td>
+      <td align="right"><ins>51.61%</ins></td>
+      <td align="right"><ins>71.20%</ins></td>
+      <td align="right"><ins>48.24%</ins></td>
+      <td align="right"><strong>54.32%</strong></td>
+    </tr>
+    <tr>
+      <td align="left">Mammo-FM</td>
+      <td align="right"><strong>81.60%</strong></td>
+      <td align="right"><strong>54.69%</strong></td>
+      <td align="right"><strong>72.93%</strong></td>
+      <td align="right"><strong>57.06%</strong></td>
+      <td align="right"><ins>54.04%</ins></td>
+    </tr>
+  </tbody>
+</table>
+
+**Split limitations.** We used the [VersaMammo image assignments](https://github.com/fuxianghuang1/VersaMammo/blob/22c47132236545e5b94a49b4f8e8d0e38605b3a3/datapre/segdetdata/segdet_split.csv). Training and test sets share 16 patients in 🇵🇹 INbreast and 189 in 🇺🇸 CBIS-DDSM. We excluded 30 🇺🇸 CBIS-DDSM images with cropped or misaligned targets, including seven test images. VinDr-Mammo splits are study-disjoint and provide boxes only.
+
 ## Risk Prediction (Prognosis)
 
 The prognostic component is available in [`src/codebase/risk`](src/codebase/risk). It includes Stage 1 knowledge
@@ -854,20 +1373,69 @@ encoder and its BatchNorm state while training the risk aggregator and all five 
 
 ## Radiology Report Generation (Mammo-GRG)
 
-The public four-view report-generation component is available in
-[`src/codebase/Mammo-GRG`](src/codebase/Mammo-GRG). It includes the exact Mammo-FM feature-extraction path,
-the code-only [instruction-data generators](src/codebase/Mammo-GRG/create_instruction_tuning_data), Stage-1 projector
-training, Stage-2 LoRA instruction tuning, inference, one demonstration notebook, and local report evaluation with an
-LLM parser, BLEU, ROUGE, and Mammo-GREEN.
+Mammo-GRG generates a draft from **LMLO, LCC, RMLO and RCC** views of one exam. In Stage 3, it revises the draft using per-view predictions for mass, suspicious calcification and asymmetry.
 
-Use the [Mammo-GRG README](src/codebase/Mammo-GRG/README.md) for the complete workflow. The released Stage-1, Stage-2,
-and grounding checkpoints are stored in the
-[`Mammo-GRG` Hugging Face directory](https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG). Keep downloaded
-weights, feature maps, training outputs, and generated reports outside this source repository.
+### RRG checkpoints
 
-Create the dedicated report-generation environment from
-[`src/codebase/Mammo-GRG/environment.yml`](src/codebase/Mammo-GRG/environment.yml) before running the Mammo-GRG
-training, inference, demo, or local evaluation commands.
+For inference, use the base model and Stage 2 checkpoint from the same row. All three models share the image encoder and grounding classifiers. The Stage 1 projector is for training.
+
+<table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th scope="col" align="left">Base model</th>
+      <th scope="col" align="center">Stage 1 · Alignment</th>
+      <th scope="col" align="center">Stage 2 · Report generation</th>
+      <th scope="col" align="center">Checksums</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row" align="left"><a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/tree/0e9e39f249a16976918f6564b8830bc894c89659">Llama 3.1 8B Instruct</a></th>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/stage1/mm_projector.bin">Projector</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG/stage2/checkpoint-5500">Checkpoint 5500</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/manifest.json">Manifest</a></td>
+    </tr>
+    <tr>
+      <th scope="row" align="left"><a href="https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a">Qwen3.5-9B</a></th>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.5-9B/stage1/projector.safetensors">Projector</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.5-9B/stage2/mammo_grg.safetensors">Report adapter</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.5-9B/manifest.json">Manifest</a></td>
+    </tr>
+    <tr>
+      <th scope="row" align="left"><a href="https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0">Qwen3.8-27B</a></th>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.8-27B/stage1/projector.safetensors">Projector</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.8-27B/stage2/mammo_grg.safetensors">Report adapter</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.8-27B/manifest.json">Manifest</a></td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">Shared image encoder</th>
+      <td colspan="3" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-FM_BatmanlabTrained_CLIP_last.tar">Mammo-FM · Last epoch</a></td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">Stage 3 · Grounding</th>
+      <td colspan="3" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/grounding/mass_best.pth">Mass</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/grounding/calcification_best.pth">Suspicious calcification</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/grounding/asymmetry_best.pth">Asymmetry</a></td>
+    </tr>
+  </tbody>
+</table>
+
+- [Llama 3.1 8B guide](src/codebase/Mammo-GRG/README.md) covers the original Python package and CLI workflow, [instruction data preparation](src/codebase/Mammo-GRG/create_instruction_tuning_data), training, inference and a demo.
+- [Qwen guide](src/codebase/Mammo-GRG/qwen/README.md) covers training and local report generation from four PNG or DICOM files.
+- [Report evaluation](src/codebase/Mammo-GRG/README.md#7-evaluation) uses Qwen3-32B as the local parser and Mammo-GREEN judge. BLEU and ROUGE are also available.
+
+### Qwen report generation
+
+We trained **Qwen3.5-9B** and **Qwen3.8-27B** on the same BU and UPMC source cohorts as the Llama 3.1 8B model in the [Mammo-FM paper](https://arxiv.org/abs/2512.00198). For both Qwen runs, we excluded training exams from patients in the validation set.
+
+Follow the [Qwen environment setup](src/codebase/Mammo-GRG/qwen/README.md#setup), then run this command from `src/codebase/Mammo-GRG/qwen`. Set `EXAM` to the directory containing the four views. Use `--variant 27b` to switch models.
+
+```bash
+python report.py --variant 9b \
+  --lmlo "$EXAM/LMLO.png" --lcc "$EXAM/LCC.png" \
+  --rmlo "$EXAM/RMLO.png" --rcc "$EXAM/RCC.png" \
+  --output "$EXAM/report-9b.json"
+```
+
+The command downloads the matching base decoder, Stage 2 weights, image encoder and grounding classifiers. The JSON contains the draft, per-view findings and final grounded report in `final_generated_report_zs`. The [Qwen guide](src/codebase/Mammo-GRG/qwen/README.md) covers batch inference and both training stages.
 
 ## Citation
 
@@ -925,6 +1493,14 @@ Did you try Mammo-FM on other datasets containing 2D-Mammograms and want to repo
 a [pull request](https://github.com/batmanlab/Mammo-FM/pulls).
 
 ## Acknowledgement
+
+We thank the [VersaMammo authors](https://github.com/fuxianghuang1/VersaMammo) for their
+[U-Net segmentation code](https://github.com/fuxianghuang1/VersaMammo/blob/22c47132236545e5b94a49b4f8e8d0e38605b3a3/downstream/Segment/UNetEfficientNetB5.py),
+[Faster R-CNN/FPN detection code](https://github.com/fuxianghuang1/VersaMammo/blob/22c47132236545e5b94a49b4f8e8d0e38605b3a3/downstream/Detection/Faster_R_CNN_FPN.py)
+and [image splits](https://github.com/fuxianghuang1/VersaMammo/blob/22c47132236545e5b94a49b4f8e8d0e38605b3a3/datapre/segdetdata/segdet_split.csv).
+We adapted both architectures to the Mammo-FM EfficientNet-B5 encoder and 1520 × 912 mammograms.
+
+We thank Pan et al. for releasing [BreastMammo and DenseMammo](https://github.com/NUBagciLab/BreastMammo). Please cite the [dataset paper](https://arxiv.org/abs/2608.10271) when using these data.
 
 We thank the [CT-CHAT](https://github.com/ibrahimethemhamamci/CT-CHAT) repository for its contribution to the
 report-generation component of Mammo-FM.

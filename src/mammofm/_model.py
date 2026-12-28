@@ -56,7 +56,7 @@ def _safe_globals():
     allowed = [(_ConfigMetadata, name) for name in metadata_names]
     allowed += [dict, list, int, collections.defaultdict, typing.Any,
                 np.ndarray, np.dtype, _codecs.encode]
-    core = np._core if hasattr(np, "_core") else np.core
+    core = np._core if hasattr(getattr(np, "_core", None), "multiarray") else np.core
     for namespace in ("numpy.core.multiarray", "numpy._core.multiarray"):
         allowed.extend([
             (core.multiarray._reconstruct, namespace + "._reconstruct"),

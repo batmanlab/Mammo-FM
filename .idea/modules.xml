@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/Mammo-FM.iml" filepath="$PROJECT_DIR$/.idea/Mammo-FM.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/mammofm.iml" filepath="$PROJECT_DIR$/.idea/mammofm.iml" />
     </modules>
   </component>
 </project>

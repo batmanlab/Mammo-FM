@@ -1,0 +1,38 @@
+{
+  "repo_id": "batmanLab/Mammo-FM",
+  "revision": "7d51183d451a14891a67a66954792c190a4b077c",
+  "models": {
+    "9b": {
+      "base_model": "Qwen/Qwen3.5-9B",
+      "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "stage1": {
+        "filename": "Mammo-GRG/Qwen3.5-9B/stage1/projector.safetensors",
+        "sha256": "00afbae9db951fe4eafcec9d092787445e77290804bface61520b6c1cf010a8a",
+        "bytes": 172115592,
+        "tensors": 15
+      },
+      "stage2": {
+        "filename": "Mammo-GRG/Qwen3.5-9B/stage2/mammo_grg.safetensors",
+        "sha256": "f89ac0f2b7905bf9055cd6bb26d831063c90f2f84feddab8bcfecf1684b50c9f",
+        "bytes": 1622158424,
+        "tensors": 513
+      }
+    },
+    "27b": {
+      "base_model": "Qwen/Qwen3.8-27B",
+      "base_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "stage1": {
+        "filename": "Mammo-GRG/Qwen3.8-27B/stage1/projector.safetensors",
+        "sha256": "d41253c8701f171f7673b6035a607b69681d8cd509713cf44620102aee480297",
+        "bytes": 218277512,
+        "tensors": 15
+      },
+      "stage2": {
+        "filename": "Mammo-GRG/Qwen3.8-27B/stage2/mammo_grg.safetensors",
+        "sha256": "e9fa3e514ea70a50292cce1fb3412f81661ce00249a6807ab7893735b4bb5b9b",
+        "bytes": 4035025392,
+        "tensors": 1009
+      }
+    }
+  }
+}

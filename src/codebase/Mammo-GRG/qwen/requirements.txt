@@ -1,0 +1,12 @@
+# Python 3.11, CUDA-enabled PyTorch
+torch==2.9.0
+transformers==5.22.2
+tokenizers==0.23.1
+huggingface-hub==1.31.0
+safetensors==0.8.0
+tensorboardX==2.6.4
+einops==0.8.2
+numpy==1.26.4
+opencv-python-headless>=4.8,<4.12
+Pillow>=10,<13
+pydicom>=3,<4

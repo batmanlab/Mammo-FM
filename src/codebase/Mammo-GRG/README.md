@@ -5,6 +5,11 @@ Mammo-GRG generates a screening-mammography report from four precomputed Mammo-F
 training code, inference code, one demonstration notebook, and local evaluation utilities. Model weights and generated
 artifacts must be stored outside the source repository.
 
+## Choose a report generator
+
+- **Qwen** supports [four-image inference and training](qwen/README.md) in a dedicated Python 3.11 environment. Choose [Qwen3.5-9B](https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG/Qwen3.5-9B) or [Qwen3.8-27B](https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG/Qwen3.8-27B).
+- **Llama 3.1 8B** uses the environment, training scripts and demo below. Both workflows use the same Mammo-FM image encoder and Stage 3 grounding classifiers.
+
 ## Table of Contents
 
 1. [Generate the instruction-tuning data](#1-generate-the-instruction-tuning-data)
@@ -23,7 +28,7 @@ artifacts must be stored outside the source repository.
    2. [BLEU and ROUGE](#bleu-and-rouge)
    3. [Mammo-GREEN](#mammo-green)
 
-Create the dedicated Mammo-GRG environment from the included [`environment.yml`](environment.yml). It reproduces the
+Create the dedicated Llama 3.1 8B environment from the included [`environment.yml`](environment.yml). It reproduces the
 Python 3.10, PyTorch 2.1.2, CUDA 11.8, DeepSpeed, PEFT, and FlashAttention stack used by the report generator. From the
 Mammo-FM repository root, run:
 
@@ -50,7 +55,7 @@ huggingface-cli download batmanLab/Mammo-FM \
   --local-dir "${MAMMO_FM_ASSET_ROOT}"
 
 huggingface-cli download batmanLab/Mammo-FM \
-  --include "Mammo-GRG/*" \
+  --include "Mammo-GRG/manifest.json" "Mammo-GRG/stage1/*" "Mammo-GRG/stage2/*" "Mammo-GRG/grounding/*" \
   --local-dir "${MAMMO_FM_ASSET_ROOT}"
 ```
 
@@ -298,21 +303,48 @@ be byte-identical to an earlier run. Architectural-distortion predictions are no
 
 ## 5. Pretraining RRG checkpoints
 
-The released checkpoint set is available in the
-[Mammo-GRG Hugging Face directory](https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG). The
-[manifest](https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/manifest.json) records byte sizes, SHA-256
-hashes, architecture metadata, and source roles for every file.
+Choose a row from the [Mammo-GRG release](https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG). For inference, pair the Stage 2 weights with the linked base model. The Stage 1 projector is for training. All three generators share the same image encoder and grounding classifiers.
 
-| Component | Released artifact | Purpose |
-|---|---|---|
-| Mammo-FM image encoder | [`Mammo-FM_BatmanlabTrained_CLIP_last.tar`](https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-FM_BatmanlabTrained_CLIP_last.tar) | Exact epoch-3 encoder used to create RRG feature maps |
-| Stage 1 | [`stage1/mm_projector.bin`](https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/stage1/mm_projector.bin) | 512-query attentional visual projector |
-| Stage 2 | [`stage2/checkpoint-5500`](https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG/stage2/checkpoint-5500) | LoRA adapter, non-LoRA trainables, tokenizer, and model configuration |
-| Grounding: mass | [`grounding/mass_best.pth`](https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/grounding/mass_best.pth) | Image-level mass classifier |
-| Grounding: calcification | [`grounding/calcification_best.pth`](https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/grounding/calcification_best.pth) | Image-level calcification classifier |
-| Grounding: asymmetry | [`grounding/asymmetry_best.pth`](https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/grounding/asymmetry_best.pth) | Image-level asymmetry classifier |
+<table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th scope="col" align="left">Base model</th>
+      <th scope="col" align="center">Stage 1 · Alignment</th>
+      <th scope="col" align="center">Stage 2 · Report generation</th>
+      <th scope="col" align="center">Checksums</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row" align="left"><a href="https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/tree/0e9e39f249a16976918f6564b8830bc894c89659">Llama 3.1 8B Instruct</a></th>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/stage1/mm_projector.bin">Projector</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG/stage2/checkpoint-5500">Checkpoint 5500</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/manifest.json">Manifest</a></td>
+    </tr>
+    <tr>
+      <th scope="row" align="left"><a href="https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a">Qwen3.5-9B</a></th>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.5-9B/stage1/projector.safetensors">Projector</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.5-9B/stage2/mammo_grg.safetensors">Report adapter</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.5-9B/manifest.json">Manifest</a></td>
+    </tr>
+    <tr>
+      <th scope="row" align="left"><a href="https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0">Qwen3.8-27B</a></th>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.8-27B/stage1/projector.safetensors">Projector</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.8-27B/stage2/mammo_grg.safetensors">Report adapter</a></td>
+      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.8-27B/manifest.json">Manifest</a></td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">Shared image encoder</th>
+      <td colspan="3" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-FM_BatmanlabTrained_CLIP_last.tar">Mammo-FM · Last epoch</a></td>
+    </tr>
+    <tr>
+      <th scope="row" align="left">Stage 3 · Grounding</th>
+      <td colspan="3" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/grounding/mass_best.pth">Mass</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/grounding/calcification_best.pth">Suspicious calcification</a> · <a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/grounding/asymmetry_best.pth">Asymmetry</a></td>
+    </tr>
+  </tbody>
+</table>
 
-The Llama base-model weights are not duplicated in this checkpoint release.
+The Llama workflow requires access to the base model on Hugging Face. For either Qwen model, follow the [Qwen setup and inference guide](qwen/README.md#setup).
 
 ## 6. Demo
 
@@ -321,18 +353,31 @@ Set the external Stage-2 checkpoint directory and four embedding paths in the co
 
 ## 7. Evaluation
 
-All three evaluators run locally. They do not require a hosted inference service or a service credential.
+The LLM parser and Mammo-GREEN judge both default to [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B).
+Both run locally with thinking disabled for structured JSON output. Report text stays on your machine.
+
+From `src/codebase/Mammo-GRG`, create a separate environment for evaluation. This keeps the report generator's
+pinned Transformers version intact.
+
+```bash
+conda create -n Mammo-GRG-eval python=3.10 pip -y
+conda activate Mammo-GRG-eval
+python -m pip install torch==2.6.0 transformers==4.52.1 accelerate==1.6.0
+```
+
+The first run downloads the weights into the Hugging Face cache. To use a local copy, pass
+`--model /path/to/Qwen3-32B` to either evaluator. The examples evaluate preliminary reports in
+`generated_report`. For Stage 3, use `final_generated_report_zs` as the report or hypothesis column.
 
 ### LLM as parser
 
-Parse generated reports into finding, laterality, view, and BI-RADS fields with a local instruction model:
+Use Qwen3-32B to extract findings, laterality, views, and BI-RADS from each generated report.
 
 ```bash
 python evaluation/llm_parser.py \
   --input-csv /path/to/reports.csv \
   --output-csv /path/to/parsed_reports.csv \
-  --report-col generated_report \
-  --model /path/to/local-instruction-model
+  --report-col generated_report
 ```
 
 ### BLEU and ROUGE
@@ -349,13 +394,13 @@ python evaluation/text_metrics.py \
 
 ### Mammo-GREEN
 
-Run the mammography-specific clinical error judge with a local instruction model:
+Qwen3-32B compares each generated report with its reference and counts clinically significant errors.
+The evaluator writes per-report scores to CSV and aggregate scores to a companion JSON file.
 
 ```bash
 python evaluation/mammo_green.py \
   --input-csv /path/to/reports.csv \
   --output-csv /path/to/mammo_green_results.csv \
   --reference-col ground_truth_report \
-  --hypothesis-col generated_report \
-  --model /path/to/local-instruction-model
+  --hypothesis-col generated_report
 ```
