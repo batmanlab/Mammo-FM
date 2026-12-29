@@ -39,14 +39,7 @@
       </td>
     </tr>
     <tr>
-      <th align="left">3. 📝 Stronger LLMs for report generation</th>
-      <td>
-        We are releasing <strong>2 new RRG models</strong>, <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG/Qwen3.5-9B"><strong>Qwen3.5-9B</strong></a> and <a href="https://huggingface.co/batmanLab/Mammo-FM/tree/main/Mammo-GRG/Qwen3.8-27B"><strong>Qwen3.8-27B</strong></a>, for four-view mammography report generation alongside the <strong>LLaMA 3.1 8B</strong> model described in the <a href="https://arxiv.org/abs/2512.00198">Mammo-FM paper</a>.<br>
-        <a href="#rrg-checkpoints">Checkpoints</a> · <a href="src/codebase/Mammo-GRG/qwen/README.md">Run or train Qwen</a> · <a href="src/codebase/Mammo-GRG/README.md">Llama 3.1 8B workflow</a>
-      </td>
-    </tr>
-    <tr>
-      <th align="left">4. 📊 New evaluation datasets</th>
+      <th align="left">3. 📊 New evaluation datasets</th>
       <td>
         🇹🇷&nbsp;<a href="https://www.kaggle.com/datasets/shantanughosh/breastmammo-mammography-png"><img src="https://img.shields.io/badge/BreastMammo-894%20PNGs-BE185D?style=for-the-badge&amp;logo=kaggle&amp;logoColor=white" alt="BreastMammo on Kaggle · 894 PNGs"></a>
         🇹🇷&nbsp;<a href="https://www.kaggle.com/datasets/shantanughosh/densemammo-mammography-png"><img src="https://img.shields.io/badge/DenseMammo-2%2C480%20PNGs-0E7490?style=for-the-badge&amp;logo=kaggle&amp;logoColor=white" alt="DenseMammo on Kaggle · 2,480 PNGs"></a><br>
@@ -164,7 +157,6 @@ included in this repository.
 9. [Risk Prediction (Prognosis)](#risk-prediction-prognosis)
 10. [Radiology Report Generation (Mammo-GRG)](#radiology-report-generation-mammo-grg)
     1. [RRG checkpoints](#rrg-checkpoints)
-    2. [Qwen report generation](#qwen-report-generation)
 11. [Citation](#citation)
 12. [License and Copyright](#license-and-copyright)
 13. [Contact](#contact)
@@ -1377,7 +1369,7 @@ Mammo-GRG generates a draft from **LMLO, LCC, RMLO and RCC** views of one exam. 
 
 ### RRG checkpoints
 
-For inference, use the base model and Stage 2 checkpoint from the same row. All three models share the image encoder and grounding classifiers. The Stage 1 projector is for training.
+For inference, use the Llama 3.1 8B base model and Stage 2 checkpoint with the image encoder and grounding classifiers listed below. The Stage 1 projector is for training.
 
 <table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
   <thead>
@@ -1396,19 +1388,7 @@ For inference, use the base model and Stage 2 checkpoint from the same row. All 
       <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/manifest.json">Manifest</a></td>
     </tr>
     <tr>
-      <th scope="row" align="left"><a href="https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a">Qwen3.5-9B</a></th>
-      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.5-9B/stage1/projector.safetensors">Projector</a></td>
-      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.5-9B/stage2/mammo_grg.safetensors">Report adapter</a></td>
-      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.5-9B/manifest.json">Manifest</a></td>
-    </tr>
-    <tr>
-      <th scope="row" align="left"><a href="https://huggingface.co/Qwen/Qwen3.8-27B/tree/37561816e66b5b9153b1b64c10968c18c1e6f4a0">Qwen3.8-27B</a></th>
-      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.8-27B/stage1/projector.safetensors">Projector</a></td>
-      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.8-27B/stage2/mammo_grg.safetensors">Report adapter</a></td>
-      <td align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-GRG/Qwen3.8-27B/manifest.json">Manifest</a></td>
-    </tr>
-    <tr>
-      <th scope="row" align="left">Shared image encoder</th>
+      <th scope="row" align="left">Image encoder</th>
       <td colspan="3" align="center"><a href="https://huggingface.co/batmanLab/Mammo-FM/blob/main/Mammo-FM_BatmanlabTrained_CLIP_last.tar">Mammo-FM · Last epoch</a></td>
     </tr>
     <tr>
@@ -1419,23 +1399,7 @@ For inference, use the base model and Stage 2 checkpoint from the same row. All 
 </table>
 
 - [Llama 3.1 8B guide](src/codebase/Mammo-GRG/README.md) covers the original Python package and CLI workflow, [instruction data preparation](src/codebase/Mammo-GRG/create_instruction_tuning_data), training, inference and a demo.
-- [Qwen guide](src/codebase/Mammo-GRG/qwen/README.md) covers training and local report generation from four PNG or DICOM files.
-- [Report evaluation](src/codebase/Mammo-GRG/README.md#7-evaluation) uses Qwen3-32B as the local parser and Mammo-GREEN judge. BLEU and ROUGE are also available.
-
-### Qwen report generation
-
-We trained **Qwen3.5-9B** and **Qwen3.8-27B** on the same BU and UPMC source cohorts as the Llama 3.1 8B model in the [Mammo-FM paper](https://arxiv.org/abs/2512.00198). For both Qwen runs, we excluded training exams from patients in the validation set.
-
-Follow the [Qwen environment setup](src/codebase/Mammo-GRG/qwen/README.md#setup), then run this command from `src/codebase/Mammo-GRG/qwen`. Set `EXAM` to the directory containing the four views. Use `--variant 27b` to switch models.
-
-```bash
-python report.py --variant 9b \
-  --lmlo "$EXAM/LMLO.png" --lcc "$EXAM/LCC.png" \
-  --rmlo "$EXAM/RMLO.png" --rcc "$EXAM/RCC.png" \
-  --output "$EXAM/report-9b.json"
-```
-
-The command downloads the matching base decoder, Stage 2 weights, image encoder and grounding classifiers. The JSON contains the draft, per-view findings and final grounded report in `final_generated_report_zs`. The [Qwen guide](src/codebase/Mammo-GRG/qwen/README.md) covers batch inference and both training stages.
+- [Report evaluation](src/codebase/Mammo-GRG/README.md#7-evaluation) includes local parsing and Mammo-GREEN judging. BLEU and ROUGE are also available.
 
 ## Citation
 
