@@ -17,45 +17,10 @@
 [🇹🇷 ![LUMINA PNG](https://img.shields.io/badge/LUMINA%20Mammography%20PNG-lightblue)](https://www.kaggle.com/datasets/shantanughosh/lumina-mammography-png)
 ![Visitor Badge](https://visitor-badge.laobi.icu/badge?page_id=batmanlab.FM&right_color=%23FFA500)
 
-## ✨ New Additions
-
-<table width="100%" border="1" frame="box" rules="all" cellpadding="10" cellspacing="0">
-  <tbody>
-    <tr>
-      <th width="29%" align="left">1. 🗂️ New detection datasets</th>
-      <td>
-        🇵🇹 <a href="https://www.kaggle.com/datasets/shantanughosh/inbreast-mammo-fm-embeddings"><strong>INbreast</strong></a> and 🇺🇸 <a href="https://www.kaggle.com/datasets/shantanughosh/cbis-ddsm-mammo-fm-embeddings"><strong>CBIS-DDSM</strong></a> join VinDr-Mammo for mass detection.
-        Both datasets also support pixel-level mass segmentation.<br>
-        <a href="#inbreast-and-cbis-ddsm">Datasets and embeddings</a> · <a href="#localization-results">Results and checkpoints</a>
-      </td>
-    </tr>
-    <tr>
-      <th align="left">2. 🎯 New tasks</th>
-      <td>
-        🧩 <a href="#mass-segmentation"><strong>Mass segmentation</strong></a> · U-Net produces a pixel-level mask.<br>
-        📦 <a href="#mass-detection"><strong>Mass detection</strong></a> · Faster R-CNN with FPN returns boxes and confidence scores.<br>
-        Both models use the Mammo-FM encoder and adapt the <a href="https://github.com/fuxianghuang1/VersaMammo">VersaMammo</a> architectures.<br>
-        <a href="#localization-results">Segmentation and detection results</a>
-      </td>
-    </tr>
-    <tr>
-      <th align="left">3. 📊 New evaluation datasets</th>
-      <td>
-        🇹🇷&nbsp;<a href="https://www.kaggle.com/datasets/shantanughosh/breastmammo-mammography-png"><img src="https://img.shields.io/badge/BreastMammo-894%20PNGs-BE185D?style=for-the-badge&amp;logo=kaggle&amp;logoColor=white" alt="BreastMammo on Kaggle · 894 PNGs"></a>
-        🇹🇷&nbsp;<a href="https://www.kaggle.com/datasets/shantanughosh/densemammo-mammography-png"><img src="https://img.shields.io/badge/DenseMammo-2%2C480%20PNGs-0E7490?style=for-the-badge&amp;logo=kaggle&amp;logoColor=white" alt="DenseMammo on Kaggle · 2,480 PNGs"></a><br>
-        <strong>BreastMammo</strong> includes 447 diagnostic cases with two views of one breast.
-        <strong>DenseMammo</strong> includes 620 screening cases with four views of both breasts.<br>
-        Both support evaluation of mass, microcalcification and breast density. BreastMammo also supports malignant versus benign classification.<br>
-        <a href="#breastmammo-and-densemammo-downloads">Download data</a> · <a href="#breastmammo-and-densemammo-evaluation">Run evaluation</a> · <a href="#paired-view-results">Compare results</a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
 ## OOD Detection Tasks
 
 <p align="center">
-  <strong>🌍 9 datasets</strong> &nbsp; · &nbsp; <img src="docs/mammo-fm-icon.png" alt="Mammography" width="28" height="28" align="middle"> Classification on 7 datasets &nbsp; · &nbsp; 🎯 Detection on 3 &nbsp; · &nbsp; 🧩 Segmentation on 2
+  <strong>🌍 5 datasets</strong> &nbsp; · &nbsp; <img src="docs/mammo-fm-icon.png" alt="Mammography" width="28" height="28" align="middle"> Classification on 5 datasets &nbsp; · &nbsp; 🎯 Detection on 1
 </p>
 
 <table width="100%" border="1" frame="box" rules="all" cellpadding="8" cellspacing="0">
@@ -88,22 +53,6 @@
     <tr>
       <th scope="row" align="left">🇹🇷 LUMINA</th>
       <td><strong>Classification:</strong> Cancer, breast density (A–D)</td>
-    </tr>
-    <tr>
-      <th scope="row" align="left">🇹🇷 BreastMammo</th>
-      <td><strong>Classification:</strong> Benign vs. malignant, mass, microcalcification, breast density (A–D)</td>
-    </tr>
-    <tr>
-      <th scope="row" align="left">🇹🇷 DenseMammo</th>
-      <td><strong>Classification:</strong> Mass, microcalcification, breast density (A–D)</td>
-    </tr>
-    <tr>
-      <th scope="row" align="left">🇵🇹 INbreast</th>
-      <td><strong>Detection:</strong> Mass<br><strong>Segmentation:</strong> Mass</td>
-    </tr>
-    <tr>
-      <th scope="row" align="left">🇺🇸 CBIS-DDSM</th>
-      <td><strong>Detection:</strong> Mass<br><strong>Segmentation:</strong> Mass</td>
     </tr>
   </tbody>
 </table>
